@@ -1,35 +1,35 @@
 # WhadooNotes
 
-Aplikasi mobile pencatat (notes app) berbasis **React Native + Expo**, dengan state management Redux Toolkit dan navigasi React Navigation.
+A mobile note-taking app built with **React Native + Expo**, using Redux Toolkit for state management and React Navigation for navigation.
 
-## Fitur
+## Features
 
-- Autentikasi (Sign In, Sign Up, Forgot/Reset Password, OTP) — lihat aset layar di `src/assets/flatImage/`
-- Manajemen catatan dengan FlashList (performa list tinggi)
-- Support dark mode (aset WelcomeDark/LogoDark)
-- State persisten dengan `redux-persist` + `async-storage`
+- Authentication screens (Sign In, Sign Up, Forgot/Reset Password, OTP), see screen assets in `src/assets/flatImage/`
+- Note management with FlashList for high performance lists
+- Dark mode support (WelcomeDark/LogoDark assets)
+- Persistent state with `redux-persist` + `async-storage`
 
-## Teknologi
+## Tech Stack
 
 - React Native 0.70.5 + Expo SDK 47
 - Redux Toolkit + react-redux + redux-persist
 - React Navigation (stack + bottom tabs)
-- Axios untuk HTTP client
-- react-native-svg (ikon & ilustrasi flat)
+- Axios HTTP client
+- react-native-svg (flat icons and illustrations)
 
-## Prasyarat
+## Prerequisites
 
 - Node.js
-- Expo CLI (`npm i -g expo-cli` atau gunakan `npx`)
-- Emulator Android/iOS, atau aplikasi Expo Go di perangkat fisik
+- Expo CLI (or use `npx`)
+- Android/iOS emulator, or the Expo Go app on a physical device
 
-## Instalasi
+## Installation
 
 ```bash
 npm install
 ```
 
-## Menjalankan
+## Running
 
 ```bash
 npm start      # Expo dev server
@@ -38,18 +38,18 @@ npm run ios
 npm run web
 ```
 
-## Struktur Proyek
+## Project Structure
 
 ```
 ├── App.js                 # Entry point
-├── app.json               # Konfigurasi Expo
+├── app.json               # Expo configuration
 ├── src/
-│   ├── RootNavigation.js  # Navigator utama
-│   ├── assets/            # Font Inter & ilustrasi SVG
-│   └── (screens, store, dll.)
+│   ├── RootNavigation.js  # Main navigator
+│   ├── assets/            # Inter fonts and flat SVG illustrations
+│   └── (screens, store, etc.)
 └── package.json
 ```
 
-## Lisensi
+## License
 
-Package bersifat `private` (tidak ada lisensi open source yang dideklarasikan).
+The package is marked `private`; no open source license is declared.
