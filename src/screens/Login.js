@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../redux/features/authSlice";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
 // import styles
 import { LoginStyles } from "../styles/LoginStyles";
@@ -151,7 +152,7 @@ const Login = ({ navigation }) => {
 
                 setLoading(true);
                 const response = await axios.post(
-                  "https://whadoonotes-rest-api-production.up.railway.app/api/auth",
+                  `${API_BASE_URL}/api/auth`,
                   {
                     email,
                     password,
@@ -164,16 +165,16 @@ const Login = ({ navigation }) => {
                   dispatch(login(response.data));
                   navigation.navigate("Home");
                 } else {
-                  alert(res.data.message);
+                  alert(response.data?.message || "Login failed");
                 }
                 setLoading(false);
               } catch (error) {
                 console.log(error);
-                if (error.response.status == 402) {
-                  alert(error.response.data.message);
+                if (error?.response?.status == 402) {
+                  alert(error.response.data?.message || "Please verify your email");
                   navigation.navigate("Verify");
                 } else {
-                  alert(error.response.data.message);
+                  alert(error?.response?.data?.message || "Something went wrong");
                 }
                 setLoading(false);
               }

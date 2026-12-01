@@ -17,6 +17,7 @@ import SignUp from "../assets/flatImage/SignUp.svg";
 import { useSelector, useDispatch } from "react-redux";
 import { register } from "../redux/features/authSlice";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
 // import styles
 import { RegisterStyles } from "../styles/RegisterStyles";
@@ -171,7 +172,7 @@ const Register = ({ navigation }) => {
                 setLoading(true);
 
                 const res = await axios.post(
-                  "https://whadoonotes-rest-api-production.up.railway.app/api/users",
+                  `${API_BASE_URL}/api/users`,
                   {
                     name,
                     email,

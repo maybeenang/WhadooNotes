@@ -54,9 +54,11 @@ const Profile = () => {
               darkMode ? ThemeStyles.titleLight : ThemeStyles.titleDark,
             ]}
           >
-            User
+            {user?.name || "User"}
           </Text>
-          <Text style={SettingsStyles.mailStyle}>user@gmail.com</Text>
+          <Text style={SettingsStyles.mailStyle}>
+            {user?.email || "user@example.com"}
+          </Text>
           <TouchableOpacity
             style={[
               SettingsStyles.changePictureContainer,
