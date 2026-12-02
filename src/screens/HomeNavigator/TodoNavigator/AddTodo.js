@@ -10,6 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useSelector, useDispatch } from "react-redux";
 import { addNote } from "../../../redux/features/notesSlice";
 import axios from "axios";
+import { API_BASE_URL } from "../../../config/api";
 
 // import AddTodoStyles
 import { AddTodoStyles } from "../../../styles/HomeStyles/AddTodoStyles";
@@ -71,7 +72,7 @@ const AddTodo = () => {
               setLoading(true);
 
               const res = await axios.post(
-                "https://whadoonotes-rest-api-production.up.railway.app/api/notes",
+                `${API_BASE_URL}/api/notes`,
                 {
                   userId: user.userId,
                   title: title,

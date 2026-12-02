@@ -22,6 +22,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { getNote, addNote } from "../../../redux/features/notesSlice";
 import { getTodo, addTodo } from "../../../redux/features/todoSlice";
 import axios from "axios";
+import { API_BASE_URL } from "../../../config/api";
 
 // import style
 import { TodoStyles } from "../../../styles/HomeStyles/TodoStyles";
@@ -52,7 +53,7 @@ const Todo = () => {
     try {
       setLoading(true);
       const response = await axios.get(
-        `https://whadoonotes-rest-api-production.up.railway.app/api/${type}/${user.userId}`
+        `${API_BASE_URL}/api/${type}/${user.userId}`
       );
       type === "notes"
         ? dispatch(getNote(response.data))
@@ -128,7 +129,7 @@ const Todo = () => {
             try {
               setLoading(true);
               const response = await axios.put(
-                `https://whadoonotes-rest-api-production.up.railway.app/api/todos`,
+                `${API_BASE_URL}/api/todos`,
                 {
                   userId: user.userId,
                   id: item._id,
@@ -532,7 +533,7 @@ const Todo = () => {
                 try {
                   setLoading(true);
                   const res = await axios.post(
-                    "https://whadoonotes-rest-api-production.up.railway.app/api/todos",
+                    `${API_BASE_URL}/api/todos`,
                     {
                       userId: user.userId,
                       label: tempTodoText,
@@ -656,7 +657,7 @@ const Todo = () => {
                 setLoading(true);
 
                 const res = await axios.put(
-                  "https://whadoonotes-rest-api-production.up.railway.app/api/notes",
+                  `${API_BASE_URL}/api/notes`,
                   {
                     noteId: selectNote.id,
                     userId: user.userId,
@@ -734,7 +735,7 @@ const Todo = () => {
                 setLoading(true);
 
                 const res = await axios.put(
-                  "https://whadoonotes-rest-api-production.up.railway.app/api/todos",
+                  `${API_BASE_URL}/api/todos`,
                   {
                     id: selectTodo.id,
                     userId: user.userId,

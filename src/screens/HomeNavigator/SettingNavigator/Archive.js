@@ -5,10 +5,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 // import flat images
-import ArchiveLogo from "./src/assets/flatImage/ArchiveLogo.svg";
+import ArchiveLogo from "../../../assets/flatImage/ArchiveLogo.svg";
 
 // import styles
-import { ArchiveStyles } from "./src/styles/HomeStyles/ArchiveStyles";
+import { ArchiveStyles } from "../../../styles/HomeStyles/ArchiveStyles";
 
 const Archive = () => {
   return (

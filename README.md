@@ -1,33 +1,38 @@
 # WhadooNotes
 
-A mobile note-taking app built with **React Native + Expo**, using Redux Toolkit for state management and React Navigation for navigation.
+A mobile note-taking and task management app built with **React Native + Expo (SDK 47)**, Redux Toolkit + `redux-persist`, and React Navigation, backed by [WhadooNotes-rest-api](https://github.com/maybeenang/WhadooNotes-rest-api).
 
 ## Features
 
-- Authentication screens (Sign In, Sign Up, Forgot/Reset Password, OTP), see screen assets in `src/assets/flatImage/`
-- Note management with FlashList for high performance lists
-- Dark mode support (WelcomeDark/LogoDark assets)
-- Persistent state with `redux-persist` + `async-storage`
+- Authentication flow UI (Welcome, Sign Up, Email OTP Verification, Sign In, Reset Password screen UI)
+- Dual Notes & Todos workspace using `@shopify/flash-list` (`MasonryFlashList`)
+- Persistent auth & theme state with `redux-persist` + `AsyncStorage`
+- Light/Dark mode theme toggle and flat SVG illustrations (`react-native-svg`)
+- Centralized API endpoint configuration via `src/config/api.js` (`EXPO_PUBLIC_API_URL`)
 
 ## Tech Stack
 
 - React Native 0.70.5 + Expo SDK 47
-- Redux Toolkit + react-redux + redux-persist
+- Redux Toolkit + `react-redux` + `redux-persist`
 - React Navigation (stack + bottom tabs)
 - Axios HTTP client
-- react-native-svg (flat icons and illustrations)
+- `react-native-svg`
 
 ## Prerequisites
 
 - Node.js
-- Expo CLI (or use `npx`)
-- Android/iOS emulator, or the Expo Go app on a physical device
+- Expo CLI (or `npx expo`)
+- Android/iOS emulator, or Expo Go on a physical device
+- Running instance of `WhadooNotes-rest-api`
 
-## Installation
+## Installation & Configuration
 
 ```bash
 npm install
+cp .env.example .env
 ```
+
+Set `EXPO_PUBLIC_API_URL` in `.env` (or environment) to your running REST API URL (defaults to `http://localhost:3000`).
 
 ## Running
 
@@ -41,12 +46,15 @@ npm run web
 ## Project Structure
 
 ```
-├── App.js                 # Entry point
+├── App.js                 # Root Redux/Persist provider & navigation entrypoint
 ├── app.json               # Expo configuration
 ├── src/
-│   ├── RootNavigation.js  # Main navigator
+│   ├── RootNavigation.js  # Auth & Home stack navigator
+│   ├── config/api.js      # Centralized REST API base URL
 │   ├── assets/            # Inter fonts and flat SVG illustrations
-│   └── (screens, store, etc.)
+│   ├── redux/             # Store and auth/notes/todo/theme slices
+│   ├── screens/           # Auth screens and Notes/Todos/Settings tabs
+│   └── styles/            # StyleSheet themes and screen styles
 └── package.json
 ```
 

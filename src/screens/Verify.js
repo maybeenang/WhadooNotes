@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { verify } from "../redux/features/authSlice";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
 // import styles
 import { VerifyStyles } from "../styles/VerifyStyles";
@@ -103,7 +104,7 @@ const Verify = ({ navigation }) => {
 
                 setLoading(true);
                 const response = await axios.get(
-                  `https://whadoonotes-rest-api-production.up.railway.app/api/users/${user.userId}/verify/${kode}`
+                  `${API_BASE_URL}/api/users/${user.userId}/verify/${kode}`
                 );
 
                 if (response.status == 200) {

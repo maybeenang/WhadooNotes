@@ -3,7 +3,7 @@ import RootNavigation from "./src/RootNavigation";
 
 // import redux
 import { Provider } from "react-redux";
-import Store from "./src/redux/Store";
+import Store from "./src/redux/store";
 
 // import reduc persist
 import { PersistGate } from "redux-persist/integration/react";
